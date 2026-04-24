@@ -41,7 +41,7 @@
       die("Connection failed: " . $conn->connect_error);
     }
 
-    $sql = "SELECT id, sensor, location, value1, value2, value3, reading_time FROM sensordata order by reading_time desc limit " . $limit;
+    $sql = "SELECT * FROM (SELECT id, sensor, location, value1, value2, value3, reading_time FROM sensordata order by id desc limit " . $limit . ") AS sub ORDER BY id ASC";
     if ($result = $conn->query($sql)) {
       return $result;
     }
